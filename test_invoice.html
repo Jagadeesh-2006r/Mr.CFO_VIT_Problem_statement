@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Invoice Test</title>
+</head>
+<body>
+    <h1>Invoice Generation Test</h1>
+    <button onclick="testInvoice()">Test Invoice Generation</button>
+    <div id="result"></div>
+
+    <script>
+        async function testInvoice() {
+            const token = localStorage.getItem('auth_token');
+            console.log('Token:', token);
+            
+            const invoiceData = {
+                customer_name: 'Test Customer',
+                customer_phone: '1234567890',
+                payment_method: 'Cash',
+                items: [
+                    { name: 'Test Item', quantity: 1, price: 100 }
+                ]
+            };
+            
+            console.log('Sending data:', invoiceData);
+            
+            try {
+                const response = await fetch('http://localhost:5000/api/invoice/generate', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${token}`
+                    },
+                    body: JSON.stringify(invoiceData)
+                });
+                
+                console.log('Response status:', response.status);
+                const result = await response.text();
+                console.log('Response text:', result);
+                
+                document.getElementById('result').innerHTML = `
+                    <h3>Response:</h3>
+                    <p>Status: ${response.status}</p>
+                    <p>Result: ${result}</p>
+                `;
+            } catch (error) {
+                console.error('Error:', error);
+                document.getElementById('result').innerHTML = `<p>Error: ${error.message}</p>`;
+            }
+        }
+    </script>
+</body>
+</html>

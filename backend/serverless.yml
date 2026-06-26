@@ -1,0 +1,242 @@
+service: textile-boutique-backend
+
+provider:
+  name: aws
+  runtime: python3.9
+  region: us-east-1
+  stage: ${opt:stage, 'dev'}
+  
+  environment:
+    STAGE: ${self:provider.stage}
+    REGION: ${self:provider.region}
+    
+  iamRoleStatements:
+    - Effect: Allow
+      Action:
+        - dynamodb:Query
+        - dynamodb:Scan
+        - dynamodb:GetItem
+        - dynamodb:PutItem
+        - dynamodb:UpdateItem
+        - dynamodb:DeleteItem
+      Resource:
+        - "arn:aws:dynamodb:${self:provider.region}:*:table/Textile*"
+        - "arn:aws:dynamodb:${self:provider.region}:*:table/Textile*/index/*"
+    - Effect: Allow
+      Action:
+        - s3:GetObject
+        - s3:PutObject
+        - s3:DeleteObject
+      Resource:
+        - "arn:aws:s3:::textile-boutique-*/*"
+    - Effect: Allow
+      Action:
+        - logs:CreateLogGroup
+        - logs:CreateLogStream
+        - logs:PutLogEvents
+      Resource: "*"
+
+functions:
+  # Authentication
+  auth:
+    handler: aws_textile_backend.app
+    events:
+      - http:
+          path: /api/auth/{proxy+}
+          method: ANY
+          cors: true
+    timeout: 30
+    
+  # Expense Management
+  expenses:
+    handler: advanced_expense_tracker.app
+    events:
+      - http:
+          path: /api/expenses/{proxy+}
+          method: ANY
+          cors: true
+    timeout: 30
+    
+  # Analytics
+  analytics:
+    handler: complete_textile_analytics.app
+    events:
+      - http:
+          path: /api/analytics/{proxy+}
+          method: ANY
+          cors: true
+    timeout: 60
+    
+  # Sales Management
+  sales:
+    handler: aws_textile_backend.app
+    events:
+      - http:
+          path: /api/sales/{proxy+}
+          method: ANY
+          cors: true
+    timeout: 30
+    
+  # Inventory Management
+  inventory:
+    handler: aws_textile_backend.app
+    events:
+      - http:
+          path: /api/inventory/{proxy+}
+          method: ANY
+          cors: true
+    timeout: 30
+    
+  # ML Integration
+  mlForecast:
+    handler: ml_integration.get_ml_forecast
+    events:
+      - http:
+          path: /api/ml/forecast
+          method: GET
+          cors: true
+    timeout: 60
+    
+  mlAnomalyDetection:
+    handler: ml_integration.get_ml_anomaly_detection
+    events:
+      - http:
+          path: /api/ml/anomaly
+          method: GET
+          cors: true
+    timeout: 60
+    
+  # Enhanced Analytics with ML
+  enhancedAnalytics:
+    handler: enhanced_analytics.app
+    events:
+      - http:
+          path: /api/analytics/ml-dashboard
+          method: GET
+          cors: true
+      - http:
+          path: /api/analytics/predictive-insights
+          method: GET
+          cors: true
+      - http:
+          path: /api/analytics/ai-alerts
+          method: GET
+          cors: true
+    timeout: 90
+
+  # Scheduled Functions
+  generateReports:
+    handler: scheduled_tasks.generate_monthly_reports
+    events:
+      - schedule: cron(0 9 1 * ? *)  # 1st day of month at 9 AM
+    timeout: 300
+    
+  processRecurringExpenses:
+    handler: scheduled_tasks.process_recurring_expenses
+    events:
+      - schedule: rate(1 day)  # Daily
+    timeout: 120
+
+plugins:
+  - serverless-python-requirements
+  - serverless-wsgi
+
+custom:
+  wsgi:
+    app: aws_textile_backend.app
+    packRequirements: false
+  pythonRequirements:
+    dockerizePip: non-linux
+
+resources:
+  Resources:
+    # API Gateway Custom Domain
+    ApiGatewayCustomDomain:
+      Type: AWS::ApiGateway::DomainName
+      Properties:
+        DomainName: api.textile-boutique.com
+        CertificateArn: arn:aws:acm:us-east-1:123456789012:certificate/your-cert-id
+        
+    # CloudFront Distribution for API
+    ApiCloudFrontDistribution:
+      Type: AWS::CloudFront::Distribution
+      Properties:
+        DistributionConfig:
+          Enabled: true
+          Origins:
+            - Id: ApiGateway
+              DomainName: !Sub "${ApiGatewayRestApi}.execute-api.${AWS::Region}.amazonaws.com"
+              CustomOriginConfig:
+                HTTPPort: 443
+                OriginProtocolPolicy: https-only
+          DefaultCacheBehavior:
+            TargetOriginId: ApiGateway
+            ViewerProtocolPolicy: redirect-to-https
+            CachePolicyId: 4135ea2d-6df8-44a3-9df3-4b5a84be39ad  # CachingDisabled
+            
+    # S3 Bucket Policies
+    ReceiptsBucketPolicy:
+      Type: AWS::S3::BucketPolicy
+      Properties:
+        Bucket: textile-boutique-receipts
+        PolicyDocument:
+          Statement:
+            - Effect: Allow
+              Principal:
+                AWS: !Sub "arn:aws:iam::${AWS::AccountId}:role/${self:service}-${self:provider.stage}-${self:provider.region}-lambdaRole"
+              Action:
+                - s3:GetObject
+                - s3:PutObject
+                - s3:DeleteObject
+              Resource: "arn:aws:s3:::textile-boutique-receipts/*"
+              
+    # CloudWatch Dashboard
+    BusinessDashboard:
+      Type: AWS::CloudWatch::Dashboard
+      Properties:
+        DashboardName: TextileBoutiqueBusiness
+        DashboardBody: !Sub |
+          {
+            "widgets": [
+              {
+                "type": "metric",
+                "properties": {
+                  "metrics": [
+                    ["AWS/Lambda", "Invocations", "FunctionName", "${self:service}-${self:provider.stage}-expenses"],
+                    ["AWS/Lambda", "Duration", "FunctionName", "${self:service}-${self:provider.stage}-expenses"],
+                    ["AWS/Lambda", "Errors", "FunctionName", "${self:service}-${self:provider.stage}-expenses"]
+                  ],
+                  "period": 300,
+                  "stat": "Sum",
+                  "region": "${self:provider.region}",
+                  "title": "Expense API Metrics"
+                }
+              },
+              {
+                "type": "metric",
+                "properties": {
+                  "metrics": [
+                    ["AWS/DynamoDB", "ConsumedReadCapacityUnits", "TableName", "TextileExpenses"],
+                    ["AWS/DynamoDB", "ConsumedWriteCapacityUnits", "TableName", "TextileExpenses"]
+                  ],
+                  "period": 300,
+                  "stat": "Sum",
+                  "region": "${self:provider.region}",
+                  "title": "DynamoDB Capacity"
+                }
+              }
+            ]
+          }
+
+package:
+  include:
+    - textile_cfo_ml/**
+    - models/**
+  exclude:
+    - node_modules/**
+    - .git/**
+    - .pytest_cache/**
+    - __pycache__/**
+    - "*.pyc"
+    - .env
+    - README.md

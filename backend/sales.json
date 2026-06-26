@@ -1,0 +1,52 @@
+[
+  {
+    "id": "sale_001",
+    "date": "2024-01-15",
+    "category": "Cotton Fabric",
+    "material": "Cotton",
+    "amount": 15000,
+    "quantity": 50,
+    "customer": "ABC Textiles",
+    "product_name": "Premium Cotton Roll"
+  },
+  {
+    "id": "sale_002", 
+    "date": "2024-01-20",
+    "category": "Silk Fabric",
+    "material": "Silk",
+    "amount": 25000,
+    "quantity": 20,
+    "customer": "Fashion House Ltd",
+    "product_name": "Pure Silk Fabric"
+  },
+  {
+    "id": "sale_003",
+    "date": "2024-02-05",
+    "category": "Polyester",
+    "material": "Synthetic",
+    "amount": 8000,
+    "quantity": 100,
+    "customer": "Retail Store",
+    "product_name": "Polyester Blend"
+  },
+  {
+    "id": "sale_004",
+    "date": "2024-02-12",
+    "category": "Wool",
+    "material": "Wool",
+    "amount": 18000,
+    "quantity": 30,
+    "customer": "Winter Collection Co",
+    "product_name": "Merino Wool"
+  },
+  {
+    "id": "sale_005",
+    "date": "2024-03-01",
+    "category": "Linen",
+    "material": "Linen",
+    "amount": 12000,
+    "quantity": 40,
+    "customer": "Summer Styles",
+    "product_name": "Organic Linen"
+  }
+]

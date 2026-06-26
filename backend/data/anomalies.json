@@ -1,0 +1,154 @@
+[
+  {
+    "anomaly_id": "49e4c1c9-86fc-4d25-aefa-d192e0e332d4",
+    "user_id": "3b83a082-05f0-40ec-9cbf-3000d66320b3",
+    "date": "2024-01-15",
+    "amount": 25000,
+    "expected": 8000,
+    "category": "Materials",
+    "severity": "high",
+    "description": "Unusual spike in material costs",
+    "status": "dismissed",
+    "created_at": "2025-08-14T02:30:28.237226",
+    "investigated_at": "2025-08-14T08:49:22.627879",
+    "investigation": {
+      "related_expenses": [],
+      "potential_causes": [
+        "Seasonal price increase",
+        "New supplier pricing",
+        "Bulk purchase discount expired",
+        "Market volatility",
+        "Supply chain disruption"
+      ],
+      "recommendations": [
+        "Review supplier contracts",
+        "Compare with market rates",
+        "Consider alternative suppliers",
+        "Negotiate better terms",
+        "Implement cost monitoring"
+      ]
+    },
+    "dismissed_at": "2025-08-14T08:49:48.970145"
+  },
+  {
+    "anomaly_id": "9bd7a7bb-a6a1-4ec6-8a3b-1d6916683918",
+    "user_id": "3b83a082-05f0-40ec-9cbf-3000d66320b3",
+    "date": "2024-01-20",
+    "amount": 15000,
+    "expected": 5000,
+    "category": "Utilities",
+    "severity": "medium",
+    "description": "Higher than normal utility expenses",
+    "status": "dismissed",
+    "created_at": "2025-08-14T02:30:28.237226",
+    "investigated_at": "2025-08-14T02:32:51.180951",
+    "investigation": {
+      "related_expenses": [],
+      "potential_causes": [
+        "Seasonal price increase",
+        "New supplier pricing",
+        "Bulk purchase discount expired",
+        "Market volatility",
+        "Supply chain disruption"
+      ],
+      "recommendations": [
+        "Review supplier contracts",
+        "Compare with market rates",
+        "Consider alternative suppliers",
+        "Negotiate better terms",
+        "Implement cost monitoring"
+      ]
+    },
+    "dismissed_at": "2025-08-14T02:33:11.928724"
+  },
+  {
+    "anomaly_id": "67b99561-4616-41e6-933f-0a902a9d6ac5",
+    "user_id": "admin-demo-001",
+    "date": "2024-01-15",
+    "amount": 25000,
+    "expected": 8000,
+    "category": "Materials",
+    "severity": "high",
+    "description": "Unusual spike in material costs",
+    "status": "active",
+    "created_at": "2025-08-14T06:12:36.686533"
+  },
+  {
+    "anomaly_id": "8fefa1f7-aafe-46f6-bd30-95243759e28a",
+    "user_id": "admin-demo-001",
+    "date": "2024-01-20",
+    "amount": 15000,
+    "expected": 5000,
+    "category": "Utilities",
+    "severity": "medium",
+    "description": "Higher than normal utility expenses",
+    "status": "active",
+    "created_at": "2025-08-14T06:12:36.686533"
+  },
+  {
+    "anomaly_id": "ebf4d0d4-9147-43c5-89a0-9db39868ec8e",
+    "user_id": "abe82106-5a44-4707-815e-fdf32aeb5935",
+    "date": "2024-01-15",
+    "amount": 25000,
+    "expected": 8000,
+    "category": "Materials",
+    "severity": "high",
+    "description": "Unusual spike in material costs",
+    "status": "investigating",
+    "created_at": "2025-08-14T06:32:22.335604",
+    "investigated_at": "2025-08-14T06:32:29.095075",
+    "investigation": {
+      "related_expenses": [],
+      "potential_causes": [
+        "Seasonal price increase",
+        "New supplier pricing",
+        "Bulk purchase discount expired",
+        "Market volatility",
+        "Supply chain disruption"
+      ],
+      "recommendations": [
+        "Review supplier contracts",
+        "Compare with market rates",
+        "Consider alternative suppliers",
+        "Negotiate better terms",
+        "Implement cost monitoring"
+      ]
+    }
+  },
+  {
+    "anomaly_id": "7dfb4978-3b03-4f94-857a-50ff0c7a890f",
+    "user_id": "abe82106-5a44-4707-815e-fdf32aeb5935",
+    "date": "2024-01-20",
+    "amount": 15000,
+    "expected": 5000,
+    "category": "Utilities",
+    "severity": "medium",
+    "description": "Higher than normal utility expenses",
+    "status": "active",
+    "created_at": "2025-08-14T06:32:22.335604"
+  },
+  {
+    "anomaly_id": "a10b9281-7856-4539-be8d-d87707ad9ef5",
+    "user_id": "435faaa3-47bc-49bc-9513-6404be685658",
+    "date": "2024-01-15",
+    "amount": 25000,
+    "expected": 8000,
+    "category": "Materials",
+    "severity": "high",
+    "description": "Unusual spike in material costs",
+    "status": "active",
+    "created_at": "2025-08-14T08:04:32.366963"
+  },
+  {
+    "anomaly_id": "5be716fd-bc53-418d-8200-f4724cb9c7df",
+    "user_id": "435faaa3-47bc-49bc-9513-6404be685658",
+    "date": "2024-01-20",
+    "amount": 15000,
+    "expected": 5000,
+    "category": "Utilities",
+    "severity": "medium",
+    "description": "Higher than normal utility expenses",
+    "status": "active",
+    "created_at": "2025-08-14T08:04:32.366963"
+  }
+]

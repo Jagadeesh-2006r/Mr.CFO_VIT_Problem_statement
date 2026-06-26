@@ -1,0 +1,64 @@
+[
+  {
+    "user_id": "9147a29a-fb15-4f6e-b869-248c9e00566d",
+    "email": "divakarsuresh27@gmail.com",
+    "name": "Divakar G.S",
+    "password": "6813e084f576b2de4eb33ae7ef8ffa44:b532d8da0940848bc6feb8de91550c3d5726716dd8c6a22b92ea4c09aa7addc6",
+    "role": "admin",
+    "created_at": "2025-08-13T22:57:50.834515"
+  },
+  {
+    "user_id": "admin-demo-001",
+    "email": "admin@test.com",
+    "name": "Admin User",
+    "password": "c93f4977b352d26f54b96ce8220db71e:dd3e13df82d019e5007ce2cfb9c29920d95d63bc46ae702964b459a7164abca2",
+    "role": "admin",
+    "created_at": "2025-08-14T00:12:33.433275"
+  },
+  {
+    "user_id": "biller-demo-001",
+    "email": "biller@test.com",
+    "name": "jaga",
+    "password": "1224797ef1adf697041de4c315eb7b5b:121251b724e6465dca752fc69052ccb42ba8d8126f83d50c562a39f3020469b0",
+    "role": "biller",
+    "created_at": "2025-08-14T00:12:33.433275",
+    "phone": "",
+    "updated_at": "2025-08-14T06:09:06.409773"
+  },
+  {
+    "user_id": "3b83a082-05f0-40ec-9cbf-3000d66320b3",
+    "email": "jagadeesh2006r@gmail.com",
+    "name": "jagadeesh",
+    "password": "ca4857abd5d0f987d6dcebdde5000b99:3b0dbf088ccaa8df59bf984b1577ccd08067c379ca29fe2397a04aa666f4be68",
+    "role": "admin",
+    "created_at": "2025-08-14T02:18:26.829645",
+    "phone": "",
+    "updated_at": "2025-08-14T02:58:22.860661"
+  },
+  {
+    "user_id": "ab2bd647-062f-40a5-8cd2-14b7334c37a3",
+    "email": "jagadeesh7904r@gmail.com",
+    "name": "Jagadeesh R",
+    "password": "21b07b4773ee5db5c10036dd1c35b87b:e9ecd69fc7813dcb830687b59ee1f91550bc36e89834f5a1a1f234798f3caeb3",
+    "role": "admin",
+    "created_at": "2025-08-14T06:27:40.000176"
+  },
+  {
+    "user_id": "abe82106-5a44-4707-815e-fdf32aeb5935",
+    "email": "jagadeesh7902r@gmail.com",
+    "name": "Jagadeesh R",
+    "password": "264fd511015f66f84376457c91cb0369:1b2efd7f78a0a01771cfea01a1842d91c4ae74f53db8818be8602edb2cd997e3",
+    "role": "admin",
+    "created_at": "2025-08-14T06:29:13.021865"
+  },
+  {
+    "user_id": "435faaa3-47bc-49bc-9513-6404be685658",
+    "email": "divakar27@gmail.com",
+    "name": "Divakar",
+    "password": "bc682e02a3b84bedc31b3af8bc740248:53493d2e42ba4285f6f6c1e292a47ae56f41fe9268c8f15feea31d4e3e02dfe4",
+    "role": "admin",
+    "created_at": "2025-08-14T08:02:00.378659",
+    "phone": "",
+    "updated_at": "2025-08-14T08:08:18.157635"
+  }
+]

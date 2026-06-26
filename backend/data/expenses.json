@@ -1,0 +1,68 @@
+[
+  {
+    "expense_id": "8f945a70-a31c-46b4-a714-a34efab43cbb",
+    "user_id": "admin-demo-001",
+    "category": "Materials",
+    "description": "new purchase",
+    "amount": 2000.0,
+    "payment_method": "Cash",
+    "vendor": "sekar",
+    "date": "2025-08-14",
+    "created_at": "2025-08-14T06:12:21.833445"
+  },
+  {
+    "expense_id": "49623aba-cd9d-4a04-8b93-0903ab82b104",
+    "user_id": "abe82106-5a44-4707-815e-fdf32aeb5935",
+    "category": "Labor",
+    "description": "materials",
+    "amount": 100.0,
+    "payment_method": "Cash",
+    "vendor": "",
+    "date": "2025-08-14",
+    "created_at": "2025-08-14T06:32:10.275553"
+  },
+  {
+    "expense_id": "cf9e6e95-4c27-49c0-afb0-a4a352b9a825",
+    "user_id": "3b83a082-05f0-40ec-9cbf-3000d66320b3",
+    "category": "Materials",
+    "description": "Clothes",
+    "amount": 100.0,
+    "payment_method": "Cash",
+    "vendor": "",
+    "date": "2025-08-14",
+    "created_at": "2025-08-14T06:39:36.820565"
+  },
+  {
+    "expense_id": "b3dfa405-50f7-4235-9a9a-61e419e54921",
+    "user_id": "3b83a082-05f0-40ec-9cbf-3000d66320b3",
+    "category": "Materials",
+    "description": "wertyuiop[",
+    "amount": 100.0,
+    "payment_method": "Cash",
+    "vendor": "",
+    "date": "2025-08-14",
+    "created_at": "2025-08-14T06:43:31.013155"
+  },
+  {
+    "expense_id": "ec6c6f66-1a26-4952-90dd-ac1da4b4b2ca",
+    "user_id": "3b83a082-05f0-40ec-9cbf-3000d66320b3",
+    "category": "Marketing",
+    "description": "Shoes",
+    "amount": 1899.0,
+    "payment_method": "Card",
+    "vendor": "",
+    "date": "2025-08-14",
+    "created_at": "2025-08-14T08:14:14.376383"
+  },
+  {
+    "expense_id": "8037d1de-647e-48f7-bfb1-a5238ddc55d0",
+    "user_id": "3b83a082-05f0-40ec-9cbf-3000d66320b3",
+    "category": "Materials",
+    "description": "Silk Sarees",
+    "amount": 10000.0,
+    "payment_method": "UPI",
+    "vendor": "",
+    "date": "2025-08-14",
+    "created_at": "2025-08-14T08:21:47.270647"
+  }
+]

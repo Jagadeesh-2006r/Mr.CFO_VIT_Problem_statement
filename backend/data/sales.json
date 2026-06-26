@@ -1,0 +1,122 @@
+[
+  {
+    "sale_id": "4c05c6a6-4ae2-40ad-a9d8-c8afb506b7ed",
+    "user_id": "9147a29a-fb15-4f6e-b869-248c9e00566d",
+    "product_name": "trend",
+    "category": "Sarees",
+    "quantity": 2,
+    "unit_price": 1000.0,
+    "total_amount": 2000.0,
+    "customer_name": "jaga",
+    "date": "2025-08-13",
+    "created_at": "2025-08-13T23:00:20.658168"
+  },
+  {
+    "sale_id": "70067878-f34f-4e55-ba4a-ec6a8a318573",
+    "user_id": "admin-demo-001",
+    "product_name": "towel",
+    "category": "Clothing",
+    "quantity": 2,
+    "unit_price": 250.0,
+    "total_amount": 500.0,
+    "customer_name": "adhesh",
+    "date": "2025-08-14",
+    "created_at": "2025-08-14T06:10:20.944298"
+  },
+  {
+    "sale_id": "dd7130fb-90b3-4d1f-9401-348a08085ee2",
+    "user_id": "admin-demo-001",
+    "product_name": "kerchief",
+    "category": "Clothing",
+    "quantity": 1,
+    "unit_price": 100.0,
+    "total_amount": 100.0,
+    "customer_name": "ram",
+    "date": "2025-08-14",
+    "created_at": "2025-08-14T06:10:48.807374"
+  },
+  {
+    "sale_id": "19460cfe-6026-40d1-85e7-2952570d99ca",
+    "user_id": "abe82106-5a44-4707-815e-fdf32aeb5935",
+    "product_name": "T shirt",
+    "category": "Clothing",
+    "quantity": 1,
+    "unit_price": 100.0,
+    "total_amount": 100.0,
+    "customer_name": "",
+    "date": "2025-08-14",
+    "created_at": "2025-08-14T06:31:13.023080"
+  },
+  {
+    "sale_id": "c2161f85-e61b-48e7-be8c-678bea5a7fa0",
+    "user_id": "3b83a082-05f0-40ec-9cbf-3000d66320b3",
+    "product_name": "T shirt",
+    "category": "Clothing",
+    "quantity": 1,
+    "unit_price": 100.0,
+    "total_amount": 100.0,
+    "customer_name": "",
+    "date": "2025-08-14",
+    "created_at": "2025-08-14T06:39:01.519329"
+  },
+  {
+    "sale_id": "06f268d1-6fcc-4ff3-95a0-a76eed814d92",
+    "user_id": "3b83a082-05f0-40ec-9cbf-3000d66320b3",
+    "product_name": "T shirt",
+    "category": "Clothing",
+    "quantity": 1,
+    "unit_price": 100.0,
+    "total_amount": 100.0,
+    "customer_name": "",
+    "date": "2025-08-14",
+    "created_at": "2025-08-14T06:43:18.940626"
+  },
+  {
+    "sale_id": "f5e84953-21b0-4f59-b6a0-306f77a8145c",
+    "user_id": "3b83a082-05f0-40ec-9cbf-3000d66320b3",
+    "product_name": "hoodies",
+    "category": "Clothing",
+    "quantity": 4,
+    "unit_price": 50.0,
+    "total_amount": 200.0,
+    "customer_name": "",
+    "date": "2025-08-14",
+    "created_at": "2025-08-14T08:22:44.282552"
+  },
+  {
+    "sale_id": "24292d73-a1aa-47fc-89f3-2bd9842132a7",
+    "user_id": "3b83a082-05f0-40ec-9cbf-3000d66320b3",
+    "product_name": "Shoes",
+    "category": "Clothing",
+    "quantity": 1,
+    "unit_price": 500.0,
+    "total_amount": 500.0,
+    "customer_name": "",
+    "date": "2025-08-14",
+    "created_at": "2025-08-14T08:29:47.898600"
+  },
+  {
+    "sale_id": "a0fd79bb-d5a3-4826-b283-92ed7622c79d",
+    "user_id": "3b83a082-05f0-40ec-9cbf-3000d66320b3",
+    "product_name": "sandals",
+    "category": "Footwear",
+    "quantity": 1,
+    "unit_price": 900.0,
+    "total_amount": 900.0,
+    "customer_name": "adhesh",
+    "date": "2025-08-14",
+    "created_at": "2025-08-14T08:31:02.737723"
+  },
+  {
+    "sale_id": "922193e5-6b5d-4e25-9a35-68264ea38988",
+    "user_id": "3b83a082-05f0-40ec-9cbf-3000d66320b3",
+    "product_name": "T shirt",
+    "category": "Clothing",
+    "quantity": 1,
+    "unit_price": 100.0,
+    "total_amount": 100.0,
+    "customer_name": "",
+    "date": "2025-08-14",
+    "created_at": "2025-08-14T08:48:34.404463"
+  }
+]

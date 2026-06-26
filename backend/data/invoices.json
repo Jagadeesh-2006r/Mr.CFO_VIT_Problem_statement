@@ -1,0 +1,145 @@
+[
+  {
+    "invoice_id": "0583D708",
+    "user_id": "9147a29a-fb15-4f6e-b869-248c9e00566d",
+    "customer_name": "Divakar",
+    "customer_phone": "9876543210",
+    "payment_method": "Cash",
+    "items": [
+      {
+        "name": "T-shirt",
+        "quantity": 1,
+        "price": 749
+      },
+      {
+        "name": "lower",
+        "quantity": 3,
+        "price": 1000
+      },
+      {
+        "name": "tie",
+        "quantity": 3,
+        "price": 800
+      }
+    ],
+    "subtotal": 6149,
+    "tax": 1106.82,
+    "total": 7255.82,
+    "date": "2025-08-13",
+    "generated_at": "2025-08-13T22:59:24.089505"
+  },
+  {
+    "invoice_id": "63BA3DD2",
+    "user_id": "biller-demo-001",
+    "customer_name": "j",
+    "customer_phone": "9807654321",
+    "payment_method": "Cash",
+    "items": [
+      {
+        "name": "shocks",
+        "quantity": 1,
+        "price": 100
+      }
+    ],
+    "subtotal": 100.0,
+    "tax": 18.0,
+    "total": 118.0,
+    "date": "2025-08-14",
+    "generated_at": "2025-08-14T06:08:46.608019"
+  },
+  {
+    "invoice_id": "61A71325",
+    "user_id": "biller-demo-001",
+    "customer_name": "jagadeesh R",
+    "customer_phone": "",
+    "payment_method": "Cash",
+    "items": [
+      {
+        "name": "cloth",
+        "quantity": 1,
+        "price": 100
+      }
+    ],
+    "subtotal": 100.0,
+    "tax": 18.0,
+    "total": 118.0,
+    "date": "2025-08-14",
+    "generated_at": "2025-08-14T06:34:38.952516"
+  },
+  {
+    "invoice_id": "F0F90F5B",
+    "user_id": "biller-demo-001",
+    "customer_name": "Jagadeesh R",
+    "customer_phone": "7904049559",
+    "payment_method": "Cash",
+    "items": [
+      {
+        "name": "T shirt",
+        "quantity": 1,
+        "price": 100
+      }
+    ],
+    "subtotal": 100.0,
+    "tax": 18.0,
+    "total": 118.0,
+    "date": "2025-08-14",
+    "generated_at": "2025-08-14T06:41:23.908899"
+  },
+  {
+    "invoice_id": "C4DD5B4A",
+    "user_id": "biller-demo-001",
+    "customer_name": "jagadeesh R",
+    "customer_phone": "",
+    "payment_method": "Cash",
+    "items": [
+      {
+        "name": "t SHIRT",
+        "quantity": 1,
+        "price": 100
+      }
+    ],
+    "subtotal": 100.0,
+    "tax": 18.0,
+    "total": 118.0,
+    "date": "2025-08-14",
+    "generated_at": "2025-08-14T06:44:37.966051"
+  },
+  {
+    "invoice_id": "30A7101F",
+    "user_id": "3b83a082-05f0-40ec-9cbf-3000d66320b3",
+    "customer_name": "Jagadeesh R",
+    "customer_phone": "7904049559",
+    "payment_method": "Cash",
+    "items": [
+      {
+        "name": "T shirt",
+        "quantity": 1,
+        "price": 100
+      }
+    ],
+    "subtotal": 100.0,
+    "tax": 18.0,
+    "total": 118.0,
+    "date": "2025-08-14",
+    "generated_at": "2025-08-14T08:25:07.320155"
+  },
+  {
+    "invoice_id": "C7D61D57",
+    "user_id": "3b83a082-05f0-40ec-9cbf-3000d66320b3",
+    "customer_name": "divakar",
+    "customer_phone": "9363968642",
+    "payment_method": "Cash",
+    "items": [
+      {
+        "name": "pant",
+        "quantity": 1,
+        "price": 2000
+      }
+    ],
+    "subtotal": 2000.0,
+    "tax": 360.0,
+    "total": 2360.0,
+    "date": "2025-08-14",
+    "generated_at": "2025-08-14T08:26:27.433674"
+  }
+]

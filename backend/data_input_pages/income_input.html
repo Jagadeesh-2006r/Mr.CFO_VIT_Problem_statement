@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Income Input - Textile Business</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: Arial, sans-serif; background: #f5f5f5; padding: 20px; }
+        .container { max-width: 800px; margin: 0 auto; background: white; padding: 30px; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        h1 { color: #333; margin-bottom: 30px; text-align: center; }
+        .form-group { margin-bottom: 20px; }
+        label { display: block; margin-bottom: 5px; font-weight: bold; color: #555; }
+        input, select, textarea { width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 5px; font-size: 16px; }
+        textarea { height: 80px; resize: vertical; }
+        .btn { background: #28a745; color: white; padding: 12px 30px; border: none; border-radius: 5px; cursor: pointer; font-size: 16px; margin: 10px 5px; }
+        .btn:hover { background: #218838; }
+        .btn-success { background: #007bff; }
+        .btn-info { background: #17a2b8; }
+        .income-list { margin-top: 30px; }
+        .income-item { background: #f8f9fa; padding: 15px; margin: 10px 0; border-radius: 5px; border-left: 4px solid #28a745; }
+        .income-item h4 { color: #333; margin-bottom: 5px; }
+        .income-item p { color: #666; margin: 2px 0; }
+        .total-box { background: #d4edda; padding: 20px; border-radius: 5px; text-align: center; margin: 20px 0; }
+        .total-box h3 { color: #155724; }
+        .form-row { display: flex; gap: 15px; }
+        .form-row .form-group { flex: 1; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>💰 Income/Sales Input</h1>
+        
+        <form id="income-form">
+            <div class="form-group">
+                <label for="date">Date:</label>
+                <input type="date" id="date" name="date" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="product_category">Product Category:</label>
+                <select id="product_category" name="product_category" required>
+                    <option value="">Select Category</option>
+                    <option value="Shirts">Shirts</option>
+                    <option value="Pants">Pants/Trousers</option>
+                    <option value="Dresses">Dresses</option>
+                    <option value="Sarees">Sarees</option>
+                    <option value="Blouses">Blouses</option>
+                    <option value="Suits">Suits</option>
+                    <option value="Accessories">Accessories</option>
+                    <option value="Fabrics">Fabric Sales</option>
+                    <option value="Alterations">Alteration Services</option>
+                    <option value="Other">Other</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label for="product_name">Product/Service Name:</label>
+                <input type="text" id="product_name" name="product_name" placeholder="e.g., Cotton Shirt, Silk Saree" required>
+            </div>
+            
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="quantity">Quantity:</label>
+                    <input type="number" id="quantity" name="quantity" min="1" value="1" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="unit_price">Unit Price (₹):</label>
+                    <input type="number" id="unit_price" name="unit_price" step="0.01" min="0" placeholder="0.00" required>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label for="total_amount">Total Amount (₹):</label>
+                <input type="number" id="total_amount" name="total_amount" step="0.01" min="0" placeholder="0.00" readonly>
+            </div>
+            
+            <div class="form-group">
+                <label for="customer_name">Customer Name:</label>
+                <input type="text" id="customer_name" name="customer_name" placeholder="Customer name (optional)">
+            </div>
+            
+            <div class="form-group">
+                <label for="customer_phone">Customer Phone:</label>
+                <input type="tel" id="customer_phone" name="customer_phone" placeholder="Customer phone (optional)">
+            </div>
+            
+            <div class="form-group">
+                <label for="payment_method">Payment Method:</label>
+                <select id="payment_method" name="payment_method" required>
+                    <option value="Cash">Cash</option>
+                    <option value="Bank Transfer">Bank Transfer</option>
+                    <option value="Credit Card">Credit Card</option>
+                    <option value="Debit Card">Debit Card</option>
+                    <option value="UPI">UPI</option>
+                    <option value="Cheque">Cheque</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label for="notes">Notes:</label>
+                <textarea id="notes" name="notes" placeholder="Additional notes (optional)"></textarea>
+            </div>
+            
+            <button type="submit" class="btn">Add Income</button>
+            <button type="button" class="btn btn-success" onclick="downloadJSON()">Download JSON</button>
+            <button type="button" class="btn btn-info" onclick="viewIncome()">View All Income</button>
+        </form>
+        
+        <div class="total-box">
+            <h3>Total Income: ₹<span id="total-income">0.00</span></h3>
+        </div>
+        
+        <div id="income-list" class="income-list"></div>
+    </div>
+
+    <script>
+        let incomeRecords = JSON.parse(localStorage.getItem('income')) || [];
+        
+        document.getElementById('date').value = new Date().toISOString().split('T')[0];
+        updateTotal();
+        
+        // Auto-calculate total amount
+        document.getElementById('quantity').addEventListener('input', calculateTotal);
+        document.getElementById('unit_price').addEventListener('input', calculateTotal);
+        
+        function calculateTotal() {
+            const quantity = parseFloat(document.getElementById('quantity').value) || 0;
+            const unitPrice = parseFloat(document.getElementById('unit_price').value) || 0;
+            const total = quantity * unitPrice;
+            document.getElementById('total_amount').value = total.toFixed(2);
+        }
+        
+        document.getElementById('income-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const formData = new FormData(e.target);
+            const income = {
+                id: Date.now().toString(),
+                date: formData.get('date'),
+                product_category: formData.get('product_category'),
+                product_name: formData.get('product_name'),
+                quantity: parseInt(formData.get('quantity')),
+                unit_price: parseFloat(formData.get('unit_price')),
+                amount: parseFloat(formData.get('total_amount')),
+                customer_name: formData.get('customer_name') || '',
+                customer_phone: formData.get('customer_phone') || '',
+                payment_method: formData.get('payment_method'),
+                notes: formData.get('notes') || '',
+                created_at: new Date().toISOString()
+            };
+            
+            incomeRecords.push(income);
+            localStorage.setItem('income', JSON.stringify(incomeRecords));
+            updateTotal();
+            
+            e.target.reset();
+            document.getElementById('date').value = new Date().toISOString().split('T')[0];
+            document.getElementById('quantity').value = 1;
+            document.getElementById('total_amount').value = '';
+            
+            alert('Income record added successfully!');
+        });
+        
+        function updateTotal() {
+            const total = incomeRecords.reduce((sum, income) => sum + income.amount, 0);
+            document.getElementById('total-income').textContent = total.toFixed(2);
+        }
+        
+        function viewIncome() {
+            const incomeList = document.getElementById('income-list');
+            
+            if (incomeRecords.length === 0) {
+                incomeList.innerHTML = '<p>No income records yet.</p>';
+                return;
+            }
+            
+            const incomeHTML = incomeRecords.map(income => `
+                <div class="income-item">
+                    <h4>${income.product_name} - ₹${income.amount.toFixed(2)}</h4>
+                    <p><strong>Date:</strong> ${income.date}</p>
+                    <p><strong>Category:</strong> ${income.product_category}</p>
+                    <p><strong>Quantity:</strong> ${income.quantity} × ₹${income.unit_price.toFixed(2)}</p>
+                    <p><strong>Payment:</strong> ${income.payment_method}</p>
+                    ${income.customer_name ? `<p><strong>Customer:</strong> ${income.customer_name}</p>` : ''}
+                    ${income.notes ? `<p><strong>Notes:</strong> ${income.notes}</p>` : ''}
+                </div>
+            `).join('');
+            
+            incomeList.innerHTML = incomeHTML;
+        }
+        
+        function downloadJSON() {
+            if (incomeRecords.length === 0) {
+                alert('No income records to download!');
+                return;
+            }
+            
+            const dataStr = JSON.stringify(incomeRecords, null, 2);
+            const dataBlob = new Blob([dataStr], {type: 'application/json'});
+            
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(dataBlob);
+            link.download = `income_${new Date().toISOString().split('T')[0]}.json`;
+            link.click();
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+{
+  "name": "mr-cfo-complete-system",
+  "version": "1.0.0",
+  "description": "Complete Business Management System for Textile Industry",
+  "main": "run_all.py",
+  "scripts": {
+    "start": "python run_all.py",
+    "backend": "cd backend && python unified_server.py",
+    "frontend": "cd frontend && npm start",
+    "install-all": "cd frontend && npm install",
+    "build": "cd frontend && npm run build"
+  },
+  "keywords": ["textile", "business", "management", "analytics", "invoice"],
+  "author": "Mr.CFO Team",
+  "license": "MIT"
+}

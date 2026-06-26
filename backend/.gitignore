@@ -1,0 +1,61 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+.venv
+
+# Distribution / packaging
+.eggs/
+*.egg-info/
+dist/
+build/
+
+# Environment variables
+.env
+.env.local
+.env.*.local
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Logs and testing
+*.log
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Database files (SQLite, if used)
+*.db
+*.sqlite
+*.sqlite3
+
+# Temporary files
+*.tmp
+*.temp
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Upload directories (if any)
+uploads/
+temp/
+tmp/
+
+# Model files (large machine learning models)
+# Uncomment if you want to ignore large model files
+# *.pkl
+# *.joblib
+# models/*.h5

@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expense Tracker Dashboard</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: Arial, sans-serif; background: #f5f5f5; }
+        .header { background: #343a40; color: white; padding: 20px; text-align: center; }
+        .nav { background: #495057; padding: 10px; text-align: center; }
+        .nav a { color: white; text-decoration: none; margin: 0 15px; padding: 10px 20px; border-radius: 5px; }
+        .nav a:hover, .nav a.active { background: #007bff; }
+        .container { max-width: 1200px; margin: 20px auto; padding: 0 20px; }
+        .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; margin-bottom: 30px; }
+        .stat-card { background: white; padding: 20px; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); text-align: center; }
+        .stat-card h3 { color: #333; margin-bottom: 10px; }
+        .stat-card .amount { font-size: 2em; font-weight: bold; }
+        .income { color: #28a745; }
+        .expense { color: #dc3545; }
+        .profit { color: #007bff; }
+        .chart-container { background: white; padding: 20px; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); margin-bottom: 20px; }
+        .chart-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .data-table { background: white; padding: 20px; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        table { width: 100%; border-collapse: collapse; }
+        th, td { padding: 12px; text-align: left; border-bottom: 1px solid #ddd; }
+        th { background: #f8f9fa; font-weight: bold; }
+        .btn { background: #007bff; color: white; padding: 10px 20px; border: none; border-radius: 5px; cursor: pointer; margin: 5px; }
+        .btn:hover { background: #0056b3; }
+        .btn-success { background: #28a745; }
+        .btn-danger { background: #dc3545; }
+        .alert { padding: 15px; margin: 20px 0; border-radius: 5px; }
+        .alert-info { background: #d1ecf1; color: #0c5460; border: 1px solid #bee5eb; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>📊 Textile Business Expense Tracker</h1>
+        <p>Complete Financial Analytics Dashboard</p>
+    </div>
+    
+    <div class="nav">
+        <a href="#" class="active" onclick="showDashboard()">Dashboard</a>
+        <a href="expense_input.html">Add Expense</a>
+        <a href="income_input.html">Add Income</a>
+        <a href="#" onclick="showReports()">Reports</a>
+        <a href="#" onclick="exportData()">Export Data</a>
+    </div>
+    
+    <div class="container">
+        <div class="alert alert-info">
+            <strong>Data Source:</strong> This dashboard reads from JSON files created by the expense and income input pages. 
+            Make sure to add some data first using the input pages above.
+        </div>
+        
+        <div class="stats-grid">
+            <div class="stat-card">
+                <h3>Total Income</h3>
+                <div class="amount income">₹<span id="total-income">0.00</span></div>
+            </div>
+            <div class="stat-card">
+                <h3>Total Expenses</h3>
+                <div class="amount expense">₹<span id="total-expenses">0.00</span></div>
+            </div>
+            <div class="stat-card">
+                <h3>Net Profit</h3>
+                <div class="amount profit">₹<span id="net-profit">0.00</span></div>
+            </div>
+            <div class="stat-card">
+                <h3>Profit Margin</h3>
+                <div class="amount profit"><span id="profit-margin">0.0</span>%</div>
+            </div>
+        </div>
+        
+        <div class="chart-grid">
+            <div class="chart-container">
+                <h3>Expense by Category</h3>
+                <canvas id="expenseChart" width="400" height="300"></canvas>
+            </div>
+            <div class="chart-container">
+                <h3>Income by Category</h3>
+                <canvas id="incomeChart" width="400" height="300"></canvas>
+            </div>
+        </div>
+        
+        <div class="chart-container">
+            <h3>Monthly Profit Trend</h3>
+            <canvas id="profitTrendChart" width="800" height="300"></canvas>
+        </div>
+        
+        <div class="data-table">
+            <h3>Recent Transactions</h3>
+            <table id="transactions-table">
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Type</th>
+                        <th>Category</th>
+                        <th>Description</th>
+                        <th>Amount</th>
+                    </tr>
+                </thead>
+                <tbody id="transactions-body">
+                </tbody>
+            </table>
+        </div>
+        
+        <div style="text-align: center; margin: 30px 0;">
+            <button class="btn" onclick="refreshData()">Refresh Data</button>
+            <button class="btn btn-success" onclick="generateReport()">Generate Report</button>
+            <button class="btn btn-danger" onclick="clearAllData()">Clear All Data</button>
+        </div>
+    </div>
+
+    <script>
+        let expenses = [];
+        let income = [];
+        
+        // Load data on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            loadData();
+            updateDashboard();
+        });
+        
+        function loadData() {
+            expenses = JSON.parse(localStorage.getItem('expenses')) || [];
+            income = JSON.parse(localStorage.getItem('income')) || [];
+        }
+        
+        function updateDashboard() {
+            updateStats();
+            updateCharts();
+            updateTransactionsTable();
+        }
+        
+        function updateStats() {
+            const totalIncome = income.reduce((sum, item) => sum + item.amount, 0);
+            const totalExpenses = expenses.reduce((sum, item) => sum + item.amount, 0);
+            const netProfit = totalIncome - totalExpenses;
+            const profitMargin = totalIncome > 0 ? (netProfit / totalIncome * 100) : 0;
+            
+            document.getElementById('total-income').textContent = totalIncome.toFixed(2);
+            document.getElementById('total-expenses').textContent = totalExpenses.toFixed(2);
+            document.getElementById('net-profit').textContent = netProfit.toFixed(2);
+            document.getElementById('profit-margin').textContent = profitMargin.toFixed(1);
+            
+            // Update profit color based on value
+            const profitElement = document.getElementById('net-profit').parentElement;
+            profitElement.className = `amount ${netProfit >= 0 ? 'profit' : 'expense'}`;
+        }
+        
+        function updateCharts() {
+            // Expense Chart
+            const expenseCategories = {};
+            expenses.forEach(expense => {
+                expenseCategories[expense.category] = (expenseCategories[expense.category] || 0) + expense.amount;
+            });
+            
+            const expenseChart = new Chart(document.getElementById('expenseChart'), {
+                type: 'doughnut',
+                data: {
+                    labels: Object.keys(expenseCategories),
+                    datasets: [{
+                        data: Object.values(expenseCategories),
+                        backgroundColor: [
+                            '#FF6384', '#36A2EB', '#FFCE56', '#4BC0C0',
+                            '#9966FF', '#FF9F40', '#FF6384', '#C9CBCF'
+                        ]
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: { position: 'bottom' }
+                    }
+                }
+            });
+            
+            // Income Chart
+            const incomeCategories = {};
+            income.forEach(item => {
+                incomeCategories[item.product_category] = (incomeCategories[item.product_category] || 0) + item.amount;
+            });
+            
+            const incomeChart = new Chart(document.getElementById('incomeChart'), {
+                type: 'doughnut',
+                data: {
+                    labels: Object.keys(incomeCategories),
+                    datasets: [{
+                        data: Object.values(incomeCategories),
+                        backgroundColor: [
+                            '#28a745', '#17a2b8', '#ffc107', '#dc3545',
+                            '#6f42c1', '#fd7e14', '#20c997', '#6c757d'
+                        ]
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: { position: 'bottom' }
+                    }
+                }
+            });
+            
+            // Profit Trend Chart
+            const monthlyData = {};
+            
+            // Process income
+            income.forEach(item => {
+                const month = item.date.substring(0, 7); // YYYY-MM
+                if (!monthlyData[month]) monthlyData[month] = { income: 0, expenses: 0 };
+                monthlyData[month].income += item.amount;
+            });
+            
+            // Process expenses
+            expenses.forEach(expense => {
+                const month = expense.date.substring(0, 7); // YYYY-MM
+                if (!monthlyData[month]) monthlyData[month] = { income: 0, expenses: 0 };
+                monthlyData[month].expenses += expense.amount;
+            });
+            
+            const months = Object.keys(monthlyData).sort();
+            const profits = months.map(month => monthlyData[month].income - monthlyData[month].expenses);
+            
+            const profitTrendChart = new Chart(document.getElementById('profitTrendChart'), {
+                type: 'line',
+                data: {
+                    labels: months,
+                    datasets: [{
+                        label: 'Monthly Profit',
+                        data: profits,
+                        borderColor: '#007bff',
+                        backgroundColor: 'rgba(0, 123, 255, 0.1)',
+                        tension: 0.4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    scales: {
+                        y: { beginAtZero: true }
+                    }
+                }
+            });
+        }
+        
+        function updateTransactionsTable() {
+            const tbody = document.getElementById('transactions-body');
+            const allTransactions = [];
+            
+            // Add income transactions
+            income.forEach(item => {
+                allTransactions.push({
+                    date: item.date,
+                    type: 'Income',
+                    category: item.product_category,
+                    description: item.product_name,
+                    amount: item.amount
+                });
+            });
+            
+            // Add expense transactions
+            expenses.forEach(expense => {
+                allTransactions.push({
+                    date: expense.date,
+                    type: 'Expense',
+                    category: expense.category,
+                    description: expense.description,
+                    amount: -expense.amount
+                });
+            });
+            
+            // Sort by date (newest first)
+            allTransactions.sort((a, b) => new Date(b.date) - new Date(a.date));
+            
+            // Show only recent 20 transactions
+            const recentTransactions = allTransactions.slice(0, 20);
+            
+            tbody.innerHTML = recentTransactions.map(transaction => `
+                <tr>
+                    <td>${transaction.date}</td>
+                    <td><span class="${transaction.type.toLowerCase()}">${transaction.type}</span></td>
+                    <td>${transaction.category}</td>
+                    <td>${transaction.description}</td>
+                    <td class="${transaction.amount >= 0 ? 'income' : 'expense'}">
+                        ₹${Math.abs(transaction.amount).toFixed(2)}
+                    </td>
+                </tr>
+            `).join('');
+        }
+        
+        function refreshData() {
+            loadData();
+            updateDashboard();
+            alert('Data refreshed successfully!');
+        }
+        
+        function generateReport() {
+            const totalIncome = income.reduce((sum, item) => sum + item.amount, 0);
+            const totalExpenses = expenses.reduce((sum, item) => sum + item.amount, 0);
+            const netProfit = totalIncome - totalExpenses;
+            
+            const report = {
+                generated_at: new Date().toISOString(),
+                summary: {
+                    total_income: totalIncome,
+                    total_expenses: totalExpenses,
+                    net_profit: netProfit,
+                    profit_margin: totalIncome > 0 ? (netProfit / totalIncome * 100) : 0
+                },
+                income_records: income,
+                expense_records: expenses
+            };
+            
+            const dataStr = JSON.stringify(report, null, 2);
+            const dataBlob = new Blob([dataStr], {type: 'application/json'});
+            
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(dataBlob);
+            link.download = `business_report_${new Date().toISOString().split('T')[0]}.json`;
+            link.click();
+        }
+        
+        function clearAllData() {
+            if (confirm('Are you sure you want to clear all data? This cannot be undone.')) {
+                localStorage.removeItem('expenses');
+                localStorage.removeItem('income');
+                loadData();
+                updateDashboard();
+                alert('All data cleared successfully!');
+            }
+        }
+        
+        function exportData() {
+            const data = {
+                expenses: expenses,
+                income: income,
+                exported_at: new Date().toISOString()
+            };
+            
+            const dataStr = JSON.stringify(data, null, 2);
+            const dataBlob = new Blob([dataStr], {type: 'application/json'});
+            
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(dataBlob);
+            link.download = `textile_business_data_${new Date().toISOString().split('T')[0]}.json`;
+            link.click();
+        }
+    </script>
+</body>
+</html>

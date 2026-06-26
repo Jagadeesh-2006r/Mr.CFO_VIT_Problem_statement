@@ -1,0 +1,125 @@
+{
+  "analysisReport": {
+    "period": "January 2024 - March 2024",
+    "totalCustomers": 100,
+    "totalRevenue": 175850.00,
+    "totalTransactions": 100,
+    "averageOrderValue": 1758.50
+  },
+  "monthlyBreakdown": {
+    "january2024": {
+      "totalRevenue": 26950.00,
+      "totalTransactions": 17,
+      "averageOrderValue": 1585.29,
+      "topCategory": "shirt",
+      "topMaterial": "cotton"
+    },
+    "february2024": {
+      "totalRevenue": 58400.00,
+      "totalTransactions": 32,
+      "averageOrderValue": 1825.00,
+      "topCategory": "leather_product",
+      "topMaterial": "leather"
+    },
+    "march2024": {
+      "totalRevenue": 90500.00,
+      "totalTransactions": 51,
+      "averageOrderValue": 1774.51,
+      "topCategory": "shirt",
+      "topMaterial": "cotton"
+    }
+  },
+  "categoryAnalysis": {
+    "shirt": {
+      "totalSales": 45200.00,
+      "percentage": 25.7,
+      "averagePrice": 425.00
+    },
+    "pant": {
+      "totalSales": 38400.00,
+      "percentage": 21.8,
+      "averagePrice": 550.00
+    },
+    "leather_product": {
+      "totalSales": 42750.00,
+      "percentage": 24.3,
+      "averagePrice": 750.00
+    },
+    "leggings": {
+      "totalSales": 28500.00,
+      "percentage": 16.2,
+      "averagePrice": 350.00
+    },
+    "accessories": {
+      "totalSales": 21000.00,
+      "percentage": 11.9,
+      "averagePrice": 200.00
+    }
+  },
+  "materialAnalysis": {
+    "cotton": {
+      "totalSales": 52650.00,
+      "percentage": 29.9
+    },
+    "leather": {
+      "totalSales": 42750.00,
+      "percentage": 24.3
+    },
+    "silk": {
+      "totalSales": 31200.00,
+      "percentage": 17.7
+    },
+    "polycot": {
+      "totalSales": 24800.00,
+      "percentage": 14.1
+    },
+    "synthetic": {
+      "totalSales": 15950.00,
+      "percentage": 9.1
+    },
+    "linen": {
+      "totalSales": 8500.00,
+      "percentage": 4.8
+    }
+  },
+  "topCustomers": [
+    {
+      "name": "Frances James",
+      "totalSpent": 3600.00,
+      "purchaseDate": "2024-03-23"
+    },
+    {
+      "name": "Ruth Collins",
+      "totalSpent": 3600.00,
+      "purchaseDate": "2024-03-03"
+    },
+    {
+      "name": "Evelyn Butler",
+      "totalSpent": 3600.00,
+      "purchaseDate": "2024-04-12"
+    },
+    {
+      "name": "William Anderson",
+      "totalSpent": 3200.00,
+      "purchaseDate": "2024-01-23"
+    },
+    {
+      "name": "Betty Carter",
+      "totalSpent": 3200.00,
+      "purchaseDate": "2024-02-21"
+    }
+  ],
+  "insights": {
+    "bestSellingCategory": "shirt",
+    "mostProfitableMaterial": "cotton",
+    "peakSalesMonth": "march2024",
+    "averageDailyRevenue": 1953.89,
+    "customerRetentionOpportunity": "Focus on accessories and synthetic materials for growth",
+    "recommendedActions": [
+      "Increase cotton shirt inventory",
+      "Promote leather products in January",
+      "Develop synthetic material product line",
+      "Target customers spending above $2000"
+    ]
+  }
+}

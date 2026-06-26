@@ -1,0 +1,24 @@
+{
+  "invoice_id": "43A68B15",
+  "customer_name": "Divakar",
+  "customer_phone": "234567890",
+  "payment_method": "UPI",
+  "items": [
+    {
+      "name": "saree",
+      "quantity": 4,
+      "price": 2000
+    },
+    {
+      "name": "shoe",
+      "quantity": 2,
+      "price": 24
+    }
+  ],
+  "subtotal": 8048,
+  "tax": 1448.6399999999999,
+  "total": 9496.64,
+  "date": "2025-08-13",
+  "time": "22:33:23",
+  "generated_at": "2025-08-13T22:33:23.137980"
+}
