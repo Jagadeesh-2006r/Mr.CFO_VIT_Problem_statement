@@ -185,7 +185,7 @@ This project is licensed under the **MIT License**. See the **LICENSE** file for
 
 **Jagadeesh R**
 
-B.E. Computer Science and Engineering
+B.Tech Information Technology
 
 Passionate about Full Stack Development, Artificial Intelligence, and Building Real-World Software Solutions.
 
