@@ -183,7 +183,7 @@ This project is licensed under the **MIT License**. See the **LICENSE** file for
 
 # 👨‍💻 Developed By
 
-**Jagadeesh R**
+**Team Aura Forge**(Jagadeesh R - Frontend,Bakend,Database)
 
 B.Tech Information Technology
 
